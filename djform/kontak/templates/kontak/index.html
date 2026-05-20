@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block head_title %}{{Judul}}{% endblock head_title %}
+
+{% block contents %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-6 col-md-8">
+
+            <div class="contact-card">
+
+                <!-- Header -->
+                <div class="text-center mb-4">
+                    <h1 class="contact-title">
+                        {{Heading}}
+                    </h1>
+
+                    <p class="text-muted">
+                        Silakan isi form di bawah ini
+                    </p>
+                </div>
+
+                <!-- Form -->
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <!-- Nama -->
+                    <div class="mb-3">
+
+                        <label for="nama" class="form-label fw-semibold">
+                            Nama
+                        </label>
+
+                        <input type="text" name="nama" id="nama" class="form-control"
+                            placeholder="Masukkan nama lengkap" required>
+
+                    </div>
+
+                    <!-- No HP -->
+                    <div class="mb-3">
+
+                        <label for="no_hp" class="form-label fw-semibold">
+                            No HP
+                        </label>
+
+                        <input type="text" name="no_hp" id="no_hp" class="form-control" placeholder="Masukkan nomor HP"
+                            required>
+
+                    </div>
+
+                    <!-- Button -->
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-kirim">
+                            Kirim Data
+                        </button>
+                    </div>
+
+                </form>
+
+                <!-- Hasil -->
+                {% if nama %}
+                <div class="alert alert-success mt-4">
+                    <h5 class="mb-3">Data Terkirim</h5>
+
+                    <p class="mb-1">
+                        <strong>Nama :</strong> {{nama}}
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>No HP :</strong> {{no_hp}}
+                    </p>
+                </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const noHp = document.getElementById("no_hp");
+
+        noHp.addEventListener("input", function () {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+    });
+</script>
+
+{% endblock contents %}
